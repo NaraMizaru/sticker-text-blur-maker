@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticker Text Blur Maker</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+    <main class="flex-grow flex items-center justify-center py-6">
+        <div class="max-w-6xl w-full p-6 grid grid-cols-1 md:grid-cols-[380px_1fr] gap-6">
+            <div class="bg-white rounded-xl shadow p-5 space-y-4 order-last md:order-first">
+                <h1 class="text-xl font-semibold">Sticker Text Blur Maker</h1>
+
+                <div>
+                    <label class="text-sm font-medium">Text</label>
+                    <textarea id="textInput" class="w-full h-28 mt-1 p-2 border rounded resize-none" placeholder="Tulis teks di sini..."></textarea>
+                </div>
+
+                <div>
+                    <label class="text-sm font-medium">Blur</label>
+                    <input id="blur" type="range" min="0" max="12" value="4" class="w-full">
+                </div>
+
+                <div>
+                    <label class="text-sm font-medium">Font Size</label>
+                    <input id="fontS" type="range" min="40" max="160" value="96" class="w-full">
+                </div>
+
+                <div>
+                    <label class="text-sm font-medium">Line Spacing</label>
+                    <input id="LS" type="range" min="0.8" max="2" step="0.1" value="1.25" class="w-full">
+                </div>
+
+                <div>
+                    <label class="text-sm font-medium">Letter Spacing</label>
+                    <input id="LTS" type="range" min="0" max="10" step="0.5" value="0" class="w-full">
+                </div>
+
+                <div>
+                    <label class="text-sm font-medium">Word Spacing</label>
+                    <input id="WS" type="range" min="0" max="100" step="2" value="50" class="w-full">
+                </div>
+
+                <div class="pt-2">
+                    <label class="text-sm font-medium block mb-1">Alignment</label>
+                    <div class="flex gap-2">
+                        <button onclick="setAlign('left')"
+                                class="flex-1 py-1 bg-gray-200 rounded cursor-pointer hover:opacity-80">Left
+                        </button>
+                        <button onclick="setAlign('center')"
+                                class="flex-1 py-1 bg-gray-200 rounded cursor-pointer hover:opacity-80">Center
+                        </button>
+                        <button onclick="setAlign('right')"
+                                class="flex-1 py-1 bg-gray-200 rounded cursor-pointer hover:opacity-80">Right
+                        </button>
+                        <button onclick="setAlign('justify')"
+                                class="flex-1 py-1 bg-gray-200 rounded cursor-pointer hover:opacity-80">Justify
+                        </button>
+                    </div>
+                </div>
+
+                <button onclick="download()" class="w-full mt-3 py-2 bg-black text-white rounded-lg cursor-pointer hover:opacity-80">
+                    Download PNG
+                </button>
+            </div>
+
+            <div class="bg-white rounded-xl shadow overflow-auto p-5 order-first md:order-last flex flex-col items-center">
+                <h1 class="text-xl font-semibold mb-2">Canvas Preview</h1>
+                <div class="w-full max-w-full border rounded-lg overflow-hidden bg-gray-200 flex justify-center">
+                    <canvas id="canvas" class="bg-white shadow-xl w-full max-w-[720px] h-auto"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="w-full bg-gray-100 text-center text-sm text-gray-500 py-4">
+        © <span id="yearFooter">2025</span> Sticker Text Blur Maker — Made With 💖 |
+        <a href="https://github.com/NaraMizaru" target="_blank" class="text-blue-500 hover:underline">GitHub</a>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
